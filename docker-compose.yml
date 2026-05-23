@@ -1,0 +1,27 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      network: host
+    env_file:
+      - ./.env
+    environment:
+      PORT: 5000
+    ports:
+      - "${BACKEND_PORT:-5000}:5000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      network: host
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000}
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000}
+      PORT: 3000
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped

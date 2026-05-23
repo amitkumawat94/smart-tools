@@ -14,7 +14,8 @@ smart-tools/
 ├── frontend/         # Next.js app
 │   ├── app/
 │   └── public/
-├── .env.example      # Shared documentation for required env vars
+├── .env.example      # Docker Compose env template
+├── docker-compose.yml
 ├── .gitignore
 ├── package.json      # Root helper scripts
 └── README.md
@@ -36,14 +37,34 @@ Install dependencies for both apps:
 npm run install:all
 ```
 
-Create environment files:
+Create the root environment file:
 
 ```bash
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env.local
+cp .env.example .env
 ```
 
-Set your Groq key in `backend/.env`.
+Set your Groq key in `.env`.
+
+## Docker
+
+Build and run both services:
+
+```bash
+docker compose up --build
+```
+
+By default:
+
+- Frontend: `http://localhost:3000`
+- Backend: `http://localhost:5000`
+- Health check: `http://localhost:5000/health`
+- Summarize endpoint: `POST http://localhost:5000/summarize`
+
+Stop the containers:
+
+```bash
+docker compose down
+```
 
 ## Development
 
