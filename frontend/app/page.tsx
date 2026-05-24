@@ -69,7 +69,7 @@ export default function Home() {
     <main className="flex min-h-screen bg-[#f7f7f8] text-zinc-950">
       <aside className="hidden w-64 shrink-0 border-r border-zinc-200 bg-zinc-950 p-4 text-white md:flex md:flex-col">
         <div className="mb-6 flex h-10 items-center rounded-md border border-white/15 px-3 text-sm font-medium">
-          AI Summary Chats
+          AI Summary Chatsss
         </div>
         <div className="space-y-2 text-sm text-zinc-300">
           <div className="rounded-md bg-white/10 px-3 py-2">Summarizer</div>
