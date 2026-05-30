@@ -1,3 +1,4 @@
+import "../config/env";
 import Groq from "groq-sdk";
 
 const groq = new Groq({

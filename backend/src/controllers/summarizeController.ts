@@ -1,6 +1,5 @@
 import type { Request, Response } from "express";
 import { summarizeInputText } from "../services/summarizeService";
-import "dotenv/config";
 
 interface SummarizeRequestBody {
   text?: unknown;

@@ -1,6 +1,5 @@
 import cors from "cors";
 import express from "express";
-import { summarizeText } from "./controllers/summarizeController";
 import api from "./routes/api";
 
 const app = express();
@@ -13,6 +12,5 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/api", api);
-app.post("/summarize", summarizeText);
 
 export default app;
